@@ -74,6 +74,8 @@ for a in logs:
 
 print("\n--- Time Correlation ---")
 
+score = 0
+
 for a in logs:
     for b in logs:
         if a["cloud"] == "Azure" and b["cloud"] == "AWS":
@@ -84,7 +86,10 @@ for a in logs:
 
                  gap = (t2 - t1).total_seconds()
 
+                 
+                
                  if 0 <= gap <= 300:
+                    score  = min(score + 95, 100)
                     print("ALERT: Possible Attack Chain")
                     print("Time Gap:", gap, "seconds")
                     print("Attack Path: Azure -> AWS")
@@ -96,6 +101,36 @@ for a in logs:
                     print("- AWS access denied")
                     print("- Events within 5 minutes")
 
-                    
+def get_risk_level(score):
+    if score >= 90:
+        return "CRITICAL"
+    elif score >= 70:
+        return "HIGH"
+    elif score >= 40:
+        return "MIDIUM"
+    else:
+        return "LOW"
+
+print("\n--- Risk Assessment ---")
+
+
+
+print("Risk Score:", score)
+print("Risk Level:", get_risk_level(score))
+
+if get_risk_level(score) == "CRITICAL":
+    print("ALERT: Immediate investigation required")
+
+with open("risk_report.txt", "w", encoding="utf-8") as f:
+    f.write(f"Analysis Time: {datetime.datetime.now()}\n")
+    f.write(f"Risk Score: {score}\n")
+    f.write(f"Risk Level: {get_risk_level(score)}\n")
+
+print("Risk report saved")
+
+
+
+
+
 
                 
