@@ -8,7 +8,18 @@ def dashboard():
     with open("risk_report.json", encoding="utf-8") as f:
         report = json.load(f)
         
+   
+    colors = {
+        "CRITICAL": "red",
+        "HIGH": "orange",
+        "MEDIUM": "yellow",
+        "LOW": "green"
+    }
+
+    color = colors.get(report["risk_level"], "gray")
+
     return f"""
+
     <style>
         body {{
             background-color: #0f172a;
@@ -28,7 +39,7 @@ def dashboard():
     <p>Analysis Time: {report['analysis_time']}</p>
     <h2>Risk Score: {report['risk_score']}</h2>
     <progress value="{report['risk_score']}" max="100"></progress>
-    <h2>Risk Level: {report['risk_level']}</h2>
+    <h2 style="color: {color};">Risk Level: {report['risk_level']}</h2>
     """
 if __name__ == "__main__":
     app.run()
