@@ -128,7 +128,16 @@ with open("risk_report.txt", "w", encoding="utf-8") as f:
 
 print("Risk report saved")
 
+report = {
+          "analysis_time": str(datetime.datetime.now()),
+          "risk_score": score,
+          "risk_level": get_risk_level(score)
+}
 
+with open("risk_report.json", "w", encoding="utf-8") as f:
+    json.dump(report, f, indent=4)
+
+print("JSON report saved")
 
 
 
