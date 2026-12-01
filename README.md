@@ -70,3 +70,7 @@ Open http://127.0.0.1:5000
 
 Rule-based analysis using simulated cloud logs.
 Live cloud integration and machine learning are planned for future development.
+
+## Security Dashboard
+
+![Security Dashboard](dashboard.png)
