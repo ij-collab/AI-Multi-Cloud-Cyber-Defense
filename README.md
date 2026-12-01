@@ -48,3 +48,25 @@ Rule-based detection using simulated cloud logs.
 
 Protect digital infrastructure through intelligent multi-cloud cybersecurity.
 
+## Security Dashboard
+
+- Flask-based web dashboard
+- AWS and Azure simulated log analysis
+- Automated risk assessment
+- Risk score visualization
+- Critical threat alerts
+- JSON and text report generation
+
+## How to Run
+
+1. py -m pip install flask
+2. py main.py
+3. py dashboard.py
+
+Open http://127.0.0.1:5000
+
+
+## Current Scope
+
+Rule-based analysis using simulated cloud logs.
+Live cloud integration and machine learning are planned for future development.
