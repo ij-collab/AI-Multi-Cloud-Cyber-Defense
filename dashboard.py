@@ -5,10 +5,14 @@ app = Flask(__name__)
 
 @app.route("/")
 def dashboard():
-    with open("risk_report.json", encoding="utf-8") as f:
-        report = json.load(f)
-        
-   
+    try:
+        with open("risk_report.json", encoding="utf-8") as f:
+            report = json.load(f)
+    except FileNotFoundError:
+        return "Risk report not found. Run main.py first.",503
+    except json.JSONDecodeError:
+        return "Invalid JSON report.", 503
+
     colors = {
         "CRITICAL": "red",
         "HIGH": "orange",
