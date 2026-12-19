@@ -74,3 +74,18 @@ Live cloud integration and machine learning are planned for future development.
 ## Security Dashboard
 
 ![Security Dashboard](dashboard.png)
+
+## Systemm Architecture
+
+```text
+AWS / Azure (Simulated Logs)
+        ↓
+     Log Analysis
+        ↓
+    Threat Detection
+        ↓
+    Risk Assesssment
+        ↓
+    Security Dashboard
+```
+
