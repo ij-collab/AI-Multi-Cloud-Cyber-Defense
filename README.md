@@ -57,9 +57,9 @@ Protect digital infrastructure through intelligent multi-cloud cybersecurity.
 - Critical threat alerts
 - JSON and text report generation
 
-## How to Run
+## How to Runtxt
 
-1. py -m pip install flask
+1. py -m pip install -r requirements.txt
 2. py main.py
 3. py dashboard.py
 
